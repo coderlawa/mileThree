@@ -1,6 +1,8 @@
-# My Cook Book
+# My Cook Book - almost everyone likes food
 
-This website has been developed for the sole purpose of publishing recipes and is one of my milestone projects for becoming a Web Application Developer (Full Stack) enrolled at City of Bristol College.
+My Cook Book is a recipe-sharing website developed as a milestone project while studying to become a full-stack web application developer at City of Bristol College. The idea grew from a brainstorming session: rather than choose an abstract topic, I drew inspiration from food and the recipes people share.
+
+The site lets visitors discover recipes and gives registered users a place to publish and manage their own.
 
 ![Project Submission](https://img.shields.io/badge/Submitted-Dec%2026-orange)
 ![GitHub contributors](https://img.shields.io/badge/Contributors-1-green)
@@ -10,13 +12,16 @@ This website has been developed for the sole purpose of publishing recipes and i
 
 ## TABLE OF CONTENT
 
-* [User Experience (UX)]
-    * [Initial Discussion]
-    * [User Stories]
+* [User Experience (UX)](#user-experience-ux)
+    * [Key Features](#key-features)
+    * [User Stories](#user-stories)
+        * [Client / Site Owner](#client-goals-site-owner)
+        * [First Time Visitors](#first-time-visitor-goals)
+        * [Frequent / Returning Visitors](#frequent--returning-visitor-goals)
 
-* [Design]
-    * [Color Scheme]
-    * [Typography]
+* [Design](#design)
+    * [Color Scheme](#color-scheme)
+    * [Typography](#typography)
     * [Imagery]
     * [Wireframes]
         * [Home]
@@ -49,4 +54,160 @@ This website has been developed for the sole purpose of publishing recipes and i
 
 ## User Experience (UX)
 
-### Initial Discussion
+The main goals are to make recipes easy to find and read, and to give recipe authors a straightforward way to share and manage their posts.
+
+Typical user journeys:
+
+1. A visitor opens the recipe list, searches for a dish or author, and reads a recipe.
+2. A signed-in author creates a recipe, adds an image, and chooses whether to publish it.
+3. A signed-in user visits their profile to manage recipes or update account details.
+
+#### Key Features
+
+- Browse and search published recipes by title, description, or author.
+- View recipe details and recipe images.
+- Create recipes, add images, and edit or delete recipes.
+- Set recipe visibility to public or private.
+- View your recipes from a personal profile.
+- Create an account, sign in, and update your username, email address, or password.
+- Delete your account. This also deletes recipes created by that account.
+- Responsive layout built with Bootstrap and project-specific styling.
+
+### User Stories
+
+#### Client Goals (site owner)
+
+* 
+
+#### First Time Visitor Goals
+
+* 
+
+#### Frequent & Returning Visitor Goals
+
+* 
+
+## Design
+
+### Color Scheme
+
+This website uses a palette of pastel colors to provide visitors a clean visual experience. Most of the color scheme was chosen from [Coolors](https://coolors.co/).
+
+The top nav is [White](https://coolors.co/ffffff) with a thin [Apricot](https://coolors.co/ffe5b4) bottom border to clearly show the point where the header content transitions into the main content.
+
+The main content of the site uses [Porcelain](https://coolors.co/fefefa) which feels like a blend of the top-nav and its border.
+
+The footer is just [Black](https://coolors.co/000000) while some buttons are also [Black](https://coolors.co/000000), I have opted for [Red](https://coolors.co/ff0000) to indicate negative actions.
+
+
+![My Cook Book by Coderlawa - color scheme](media/colors/cook.png)
+
+
+### Typography
+
+[Google Fonts](https://fonts.google.com/) is the exclusive source used for all copy on this website. The only font listed below was selected for its uniqueness with the intention of potentially educating users about other regions of the world.
+
+* [Montserrat](https://fonts.google.com/specimen/Montserrat) has been used extensively throughout this project to highlight its dynamicism while having sans-serif as a redundancy.
+
+## Contents
+
+- [Technology](#technology)
+- [Run locally](#run-locally)
+- [Tests and current status](#tests-and-current-status)
+- [Deployment notes](#deployment-notes)
+
+
+## Technology
+
+- Python and Django
+- Django Allauth for account registration and authentication
+- Django Crispy Forms with Bootstrap 5
+- Cloudinary for recipe image storage
+- Bootstrap, HTML, and CSS
+- SQLite for the current local database configuration
+- Gunicorn and WhiteNoise, included for serving the Django app and static files
+
+Python package versions are listed in [`requirements.txt`](requirements.txt).
+
+## Run locally
+
+### Requirements
+
+- Python 3.12 or another Python version supported by the pinned Django release
+- pip
+- A Cloudinary account if you want to upload recipe images
+
+### Install
+
+```bash
+git clone https://github.com/coderlawa/mileThree.git
+cd mileThree
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+On Windows PowerShell, activate the virtual environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Configure environment
+
+The project reads `SECRET_KEY` from the environment and imports a root-level `env.py` when one exists. The `env.py` file is git-ignored; keep credentials out of version control. For local development, create it with your own values:
+
+```python
+import os
+
+os.environ["SECRET_KEY"] = "replace-with-a-local-secret"
+os.environ["CLOUDINARY_URL"] = "cloudinary://<api-key>:<api-secret>@<cloud-name>"
+```
+
+Set `CLOUDINARY_URL` to the credentials for your Cloudinary account. You can instead provide these values as environment variables before starting Django.
+
+Account signup requires email verification. Before testing signup locally, configure Django's `EMAIL_BACKEND` in `cook_book/settings.py`; for example, the console backend prints verification emails in the terminal:
+
+```python
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+```
+
+The current settings contain a `MAILERS` mapping, but Django expects `EMAIL_BACKEND` for email delivery.
+
+### Initialize and run
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+To create an administrator account for `/admin/`, run:
+
+```bash
+python manage.py createsuperuser
+```
+
+## Tests and current status
+
+Run the automated tests with:
+
+```bash
+python manage.py test
+```
+
+The latest local run discovered 16 tests: 13 passed and 3 recipe-visibility tests failed. All three still post to the outdated `/recipe_detail/test-recipe/` path instead of the current `/recipe/test-recipe/` route, so the status changes do not occur and the expected redirect receives a 404. The Django system check completes with three Django Allauth deprecation warnings.
+
+## Deployment notes
+
+The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. The project is **not production-ready with its current settings**. Before deploying:
+
+1. Set `DEBUG` to `False` in production and configure a strong `SECRET_KEY` through the platform's environment variables.
+2. Replace the current SQLite configuration with a persistent PostgreSQL database and add/configure the required database driver and environment-based database settings. Heroku's local filesystem and SQLite database are not durable.
+3. Configure `CLOUDINARY_URL` for uploaded recipe images.
+4. Configure a real Django email backend and SMTP credentials so account verification emails can be delivered. Do not use the local console backend in production.
+5. Add a `.python-version` file with a Python release supported by the deployment platform; this repository does not currently pin a runtime.
+6. Run `python manage.py collectstatic` and apply migrations during deployment.
+7. Review production `ALLOWED_HOSTS`, CSRF trusted origins, static-file serving, and the Django deployment checklist.
+
+Never commit secrets or production credentials to the repository.
