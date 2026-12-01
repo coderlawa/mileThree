@@ -82,7 +82,7 @@ Typical user journeys:
 
 * I want site visitors to be able to create an account
 * I want site visitors to be able to manage their own account
-* 
+* I want site visitors to be able to add, edit & delete their recipes
 
 #### First Time Visitor Goals
 

@@ -212,6 +212,16 @@ header.container-fluid.fixed-top {
     object-fit: cover;
 }
 
+.page-link {
+    color: #000;
+}
+
+.page-link:hover,
+.page-link:focus-visible {
+    color: #000;
+    text-decoration: underline;
+}
+
 /* --------------------- ACCOUNT PAGE STYLES --------------------- */
 .auth-page {
     min-height: 60vh;
