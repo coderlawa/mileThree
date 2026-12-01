@@ -4,6 +4,7 @@
 {% block content %}
 <div class="container-fluid">
     <div class="row g-4">
+        <!-- Sidebar -->
         <aside class="col-12 col-md-4 col-lg-3">
             <h1 class="h3 text-black mb-3">My Account</h1>
             <nav class="nav nav-pills flex-column profile-nav" aria-label="Profile navigation">
@@ -12,6 +13,8 @@
             </nav>
             <a href="{% url 'add_recipe' %}" class="btn btn-black mt-5 col-12">Add a Recipe</a>
         </aside>
+
+        <!-- Main Content -->
         <section class="col-12 col-md-8 col-lg-9" aria-labelledby="my-recipes-heading">
             <div class="profile-panel mb-4">
                 <h2 id="recipes-heading" class="h4 text-black mb-3">My Recipes</h2>
@@ -46,6 +49,27 @@
                         </div>
                         {% endfor %}
                     </div>
+                    {% if recipes.has_other_pages %}
+                    <nav aria-label="Recipe pages">
+                        <ul class="pagination justify-content-center mt-4">
+                            {% if recipes.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ recipes.previous_page_number }}">Previous</a>
+                            </li>
+                            {% endif %}
+                            <li class="page-item disabled">
+                                <span class="page-link">
+                                    Page <strong>{{ recipes.number }}  of {{ recipes.paginator.num_pages }}</strong>
+                                </span>
+                            </li>
+                            {% if recipes.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ recipes.next_page_number }}">Next</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
                 {% else %}
                     <p>You haven't added any recipes yet.</p>
                     <a href="{% url 'add_recipe' %}" class="btn btn-black">Add a Recipe</a>

@@ -22,12 +22,14 @@ The site lets visitors discover recipes and gives registered users a place to pu
 * [Design](#design)
     * [Color Scheme](#color-scheme)
     * [Typography](#typography)
-    * [Imagery]
-    * [Wireframes]
-        * [Home]
-        * [Profile]
-        * [Recipes]
-    *[Features & Goals Solved]
+    * [Imagery](#imagery)
+    * [Wireframes](#wireframes)
+        * [Landing Page](#landing-page)
+        * [Recipe Details Page](#recipe-details-page)
+        * [Profile Page](#profile-page)
+        * [Profile Settings Page](#profile-settings-page)
+        * [Add / Edit Recipe Page](#add--edit-recipe-page)
+    *[Page Features & Goals Solved](#page-features--goals)
     *[Accessibility]
 
 * [Technology Used]
@@ -59,8 +61,9 @@ The main goals are to make recipes easy to find and read, and to give recipe aut
 Typical user journeys:
 
 1. A visitor opens the recipe list, searches for a dish or author, and reads a recipe.
-2. A signed-in author creates a recipe, adds an image, and chooses whether to publish it.
-3. A signed-in user visits their profile to manage recipes or update account details.
+2. A visitor can create an account.
+3. A signed-in author creates a recipe, adds an image, and chooses whether to publish it.
+4. A signed-in user visits their profile to manage recipes or update account details.
 
 #### Key Features
 
@@ -77,11 +80,14 @@ Typical user journeys:
 
 #### Client Goals (site owner)
 
+* I want site visitors to be able to create an account
+* I want site visitors to be able to manage their own account
 * 
 
 #### First Time Visitor Goals
 
-* 
+* I want to create an account
+* I want to be able to
 
 #### Frequent & Returning Visitor Goals
 
@@ -99,15 +105,54 @@ The main content of the site uses [Porcelain](https://coolors.co/fefefa) which f
 
 The footer is just [Black](https://coolors.co/000000) while some buttons are also [Black](https://coolors.co/000000), I have opted for [Red](https://coolors.co/ff0000) to indicate negative actions.
 
-
 ![My Cook Book by Coderlawa - color scheme](media/colors/cook.png)
-
 
 ### Typography
 
 [Google Fonts](https://fonts.google.com/) is the exclusive source used for all copy on this website. The only font listed below was selected for its uniqueness with the intention of potentially educating users about other regions of the world.
 
 * [Montserrat](https://fonts.google.com/specimen/Montserrat) has been used extensively throughout this project to highlight its dynamicism while having sans-serif as a redundancy.
+
+### Imagery
+
+The images used to populate this project for submission where sourced randomly from [Google Search](https://www.google.com).
+
+### Wireframes
+
+The wireframes below only show the project on a large screen (i.e. tablets, laptops & desktops)
+
+#### Landing Page
+![Landing Page](media/wireframes/Landing%20page.webp)
+
+#### Recipe Details Page
+![Recipe Details Page](media/wireframes/Recipe%20Details%20Page.webp)
+
+#### Profile Page
+![Profile Page](media/wireframes/Profile%20Page%20-%20Recipes.webp)
+
+#### Profile Settings Page
+![Profile Settings Page](media/wireframes/Profile%20Page%20-%20Settings.webp)
+
+#### Add / Edit Recipe Page
+![Add Recipe Page](media/wireframes/Add%20Recipe%20Page.webp)
+
+### Page Features & Goals
+
+This website is made up of 6 pages:
+
+* LANDING PAGE:
+
+* RECIPE DETAILS PAGE:
+
+* PROFILE PAGE:
+
+* PROFILE SETTINGS PAGE:
+
+* ADD / EDIT RECIPE PAGE:
+
+
+
+
 
 ## Contents
 

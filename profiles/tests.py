@@ -52,6 +52,27 @@ class ProfilePageTests(TestCase):
         self.assertContains(response, 'Private')
         self.assertNotContains(response, 'Another User Recipe')
 
+    def test_profile_recipes_are_paginated(self):
+        for recipe_number in range(6):
+            Recipe.objects.create(
+                title=f'Recipe {recipe_number}',
+                slug=f'recipe-{recipe_number}',
+                description='A profile recipe',
+                author=self.user,
+                status=1,
+                is_public=True,
+            )
+
+        first_page = self.client.get(reverse('profile'))
+        second_page = self.client.get(reverse('profile'), {'page': '2'})
+
+        self.assertEqual(first_page.context['recipes'].number, 1)
+        self.assertEqual(len(first_page.context['recipes']), 5)
+        self.assertContains(first_page, '?page=2')
+        self.assertEqual(second_page.context['recipes'].number, 2)
+        self.assertEqual(len(second_page.context['recipes']), 1)
+        self.assertContains(second_page, '?page=1')
+
 
 class ProfileSettingsTests(TestCase):
     def setUp(self):
