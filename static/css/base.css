@@ -2,6 +2,10 @@ html {
     height: 100%;
 }
 
+:root {
+    --site-header-height: 5rem;
+}
+
 /* --------------------- HEADER & BODY STYLES --------------------- */
 body {
     font-family: "Montserrat", sans-serif;
@@ -14,11 +18,11 @@ body {
 }
 
 header {
-    height: 75px;
+    height: var(--site-header-height);
 }
 
 main {
-    margin-top: 75px; /* Adjust this value based on your header height */
+    margin-top: var(--site-header-height);
     background-color: #FEFEFA;
 }
 
@@ -38,16 +42,25 @@ main {
 }
 
 /* --------------------- TOP NAV STYLES --------------------- */
-#topnav {
-    height: 73px;
+#topnav,
+.mobile-topnav {
+    height: calc(var(--site-header-height) - 2px);
     background-color: #fff;
 }
 
 .topnav-band {
-    height: 75px;
+    height: var(--site-header-height);
     box-sizing: border-box;
     background-color: #fff;
     border-bottom: 3px solid #FFE5B4;
+}
+
+.mobile-topnav-list .list-inline-item {
+    margin-right: 0;
+}
+
+.mobile-brand {
+    white-space: nowrap;
 }
 
 header.container-fluid.fixed-top {

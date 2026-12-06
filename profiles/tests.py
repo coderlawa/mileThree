@@ -25,6 +25,14 @@ class ProfilePageTests(TestCase):
         self.assertContains(response, reverse('profile-settings'))
         self.assertContains(response, reverse('home'))
 
+    def test_mobile_header_has_distinct_account_dropdown_id(self):
+        response = self.client.get(reverse('profile'))
+
+        self.assertContains(response, 'aria-label="Mobile navigation"')
+        self.assertContains(response, 'id="mobile-user-options"')
+        self.assertContains(response, 'aria-labelledby="mobile-user-options"')
+        self.assertContains(response, 'id="user-options"')
+
     def test_profile_page_shows_all_of_the_users_recipes(self):
         private_recipe = Recipe.objects.create(
             title='Private Recipe',

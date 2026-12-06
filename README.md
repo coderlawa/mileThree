@@ -30,7 +30,7 @@ The site lets visitors discover recipes and gives registered users a place to pu
         * [Profile Settings Page](#profile-settings-page)
         * [Add / Edit Recipe Page](#add--edit-recipe-page)
     *[Page Features & Goals Solved](#page-features--goals)
-    *[Accessibility]
+    *[Accessibility](#accessibility)
 
 * [Technology Used]
     * [Languages]
@@ -80,18 +80,30 @@ Typical user journeys:
 
 #### Client Goals (site owner)
 
+* I want site visitors to be able to view all recipes
 * I want site visitors to be able to create an account
 * I want site visitors to be able to manage their own account
 * I want site visitors to be able to add, edit & delete their recipes
+* I want site users to be able to update their own information
+* I want site users to be able to delete their own account
 
 #### First Time Visitor Goals
 
+* I want to view all the recipes publicly available on the site
+* I want to search the site for dishes
 * I want to create an account
-* I want to be able to
+* I want to be able to upload my own dishes
+* I want to update the details of my uploaded dishes
+* I want to manage my own accout (including Delete it, if I need to)
 
 #### Frequent & Returning Visitor Goals
 
-* 
+* I want to view all the recipes publicly available on the site
+* I want to search the site for dishes
+* I want to create an account
+* I want to be able to upload my own dishes
+* I want to update the details of my uploaded dishes
+* I want to manage my own accout (including Delete it, if I need to)
 
 ## Design
 
@@ -138,19 +150,39 @@ The wireframes below only show the project on a large screen (i.e. tablets, lapt
 
 ### Page Features & Goals
 
-This website is made up of 6 pages:
+* BASE: Every page in this project extends a base html which supplies the Site Name, the Search Bar, the Account Access Portal and the Footer.
 
-* LANDING PAGE:
+![Site Header](media/features/base-top.png)
 
-* RECIPE DETAILS PAGE:
+![Site Footer](media/features/base-foot.png)
 
-* PROFILE PAGE:
+##### This website is made up of 6 pages:
 
-* PROFILE SETTINGS PAGE:
+The features in these pages handle all the [Site's Stakeholders Goals](#user-stories)
 
-* ADD / EDIT RECIPE PAGE:
+* LANDING PAGE: Shows all the publicly shared recipes uploaded to the site
 
+![Site Dishes](media/features/recipes.webp)
 
+* RECIPE DETAILS PAGE: This page ordinarily contains the details of each individual dish and has additional features for a dish's owner
+
+![Recipe Details](media/features/recipe-details.webp)
+
+* PROFILE PAGE: This page is only accessible to signed-in users
+
+![Profile Page](media/features/profile.webp)
+
+* PROFILE SETTINGS PAGE: On this page, site visitors who have an account are able to update the details of their profile & delete their own profile
+
+![Profile Settings](media/features/profile-settings.webp)
+
+* ADD / EDIT RECIPE PAGE: Both of these pages use the same layout - but perform differently based on the site visitor's objective (i.e. for Adding New Recipes or Editing Existing Recipes)
+
+![Add Recipe](media/features/add-recipe.webp)
+
+![Edit Recipe](media/features/edit-recipe.webp)
+
+### Accessibility
 
 
 

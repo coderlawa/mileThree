@@ -15,7 +15,7 @@ def profile(request):
     recipe_list = request.user.recipes.filter(
         Q(is_public=True, status=1) | Q(status=0)
     ).order_by('-updated_on')
-    recipes = Paginator(recipe_list, 3).get_page(request.GET.get('page'))
+    recipes = Paginator(recipe_list, 5).get_page(request.GET.get('page'))
 
     return render(
         request,
