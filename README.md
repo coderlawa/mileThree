@@ -29,15 +29,15 @@ The site lets visitors discover recipes and gives registered users a place to pu
         * [Profile Page](#profile-page)
         * [Profile Settings Page](#profile-settings-page)
         * [Add / Edit Recipe Page](#add--edit-recipe-page)
-    *[Page Features & Goals Solved](#page-features--goals)
-    *[Accessibility](#accessibility)
+    * [Page Features & Goals Solved](#page-features--goals)
+    * [Accessibility]
 
-* [Technology Used]
-    * [Languages]
-    * [Frameworks, Libraries & Programs]
+* [Technology Used](#technology-used)
+    * [Coding Languages](#coding-languages)
+    * [Frameworks, Libraries & Programs](#frameworkslibraries--programs)
 
-* [Deployment & Local Development]
-    * [Deployment]
+* [Deployment & Local Development](#deployment--local-development)
+    * [Deployment](#deployment)
     * [Local Development]
         * [How to Clone]
 
@@ -47,11 +47,11 @@ The site lets visitors discover recipes and gives registered users a place to pu
     * [Known Bugs]
     * [Lighthouse]
 
-* [Credits]
+* [Credits](#credits)
 
-* [Conclusion]
+* [Conclusion](#conclusion)
 
-* [Acknowledgement]
+* [Acknowledgement](#acknowledgement)
 ---
 
 ## User Experience (UX)
@@ -186,6 +186,76 @@ The features in these pages handle all the [Site's Stakeholders Goals](#user-sto
 
 
 
+## Technology Used
+
+### Coding Languages
+
+For this body of work, the following coding languages have been used;
+
+* HTML
+* CSS
+* JavaScript
+* Python - Python package versions are listed in [`requirements.txt`](requirements.txt).
+
+### Frameworks,Libraries & Programs
+
+[Bootstrap (v5.3)](https://getbootstrap.com/) - codes for the navbar, tabs, cards and general site designing. More designing was done in the style.css file.
+
+[Birme](https://www.birme.net/) - for converting images to .webp format.
+
+[Figma](https://www.figma.com) - used to create the wireframes
+
+[Font Awesome](https://fontawesome.com/i) - used for all icons & their animations on the site.
+
+Git - for version control.
+
+Copilot - for debugging & completing difficult coding logic
+
+[GitHub](https://github.com/) - for saving & storage of files for the website.
+
+[Google Fonts](https://fonts.google.com/) - used for all literature on this website.
+
+[Shields](https://shields.io/badges) - for making badges added to this README.md file.
+
+- - -
+
+## Deployment & Local Development
+
+### Deployment
+
+Heroku is the primary platform used to deploy this project as a live website. The steps followed to ensure successful deployment are as follows;
+
+1. Log-In / Sign-Up for [Heroku](https://dashboard.heroku.com)
+2. Select "Create new app" in the signed-in user's dashboard 
+3. Give the new app a title & choose the relevant region
+4. In the newly created app, click on the "Deploy" tab
+    * In this tab, connect your GitHub account & choose the relevant repository
+5. Go to the "Settings" tab, click the "Reveal Config Vars" buttons
+6. Populate each "Key" with the correct variable (i.e. `SECRET_KEY`, `CLOUDINARY_URL` etc) & "Value" with the correct information - these are stored in the `env.py` file
+7. Return to the "Deploy" tab, scroll to the bottom of the page & click DEPLOY.
+
+### Local Development
+
+
+
+
+
+
+## Credits
+
+* The inspiration for this project came from watching my beautiful wife prepare meals for our home beside my workstation and I thought to myself - wouldn't it be nice if made something where it can be recorded and shared with the world.
+
+* Some of the technical solutions were developed alongside my Digital Assistant - Copilot. What an incredible time for me (someone coming from a Law & Human Resources background) to become a Web App Dev.
+
+## Conclusion
+
+This is my most technical project, thus far and I cannot wait to begin building site came from [LAND3](https://www.land3.net) - the reason I ventured into Web Dev. I hope you find this website fun to navigate and interact with and if you wish to contact me, email - <b> tom.ogun@icloud.com </b>
+
+## Acknowledgement
+
+I want to thank Manuel Romero (my tutor) for all his patience and understanding
+
+
 ## Contents
 
 - [Technology](#technology)
@@ -204,7 +274,6 @@ The features in these pages handle all the [Site's Stakeholders Goals](#user-sto
 - SQLite for the current local database configuration
 - Gunicorn and WhiteNoise, included for serving the Django app and static files
 
-Python package versions are listed in [`requirements.txt`](requirements.txt).
 
 ## Run locally
 

@@ -28,7 +28,7 @@
         aria-haspopup="true" aria-expanded="false">
         <div class="text-center">
             <div><i class="fas fa-circle-user fa-lg"></i></div>
-                                    <p class="my-0">{% if request.user.is_authenticated %}{{ request.user.username }}{% else %}My Account{% endif %}</p>
+            <p class="my-0">{% if request.user.is_authenticated %}{{ request.user.username }}{% else %}My Account{% endif %}</p>
         </div>
     </a>
     <div class="dropdown-menu border-0" aria-labelledby="mobile-user-options">
