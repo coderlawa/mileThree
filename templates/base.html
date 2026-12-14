@@ -51,7 +51,7 @@
                     <form method="GET" action="{% url 'recipes' %}" class="d-flex">
                         <div class="input-group w-100">
                             <input class="form-control border border-black rounded-5" type="text" name="q"
-                                placeholder="search ..." value="{{ search_term | default:'' }}" aria-label="Search" required>
+                                placeholder="search..." value="{{ search_term | default:'' }}" aria-label="Search" required>
                             <div class="input-group-append">
                                 <button class="form-control btn btn-black border border-black rounded-5" type="submit">
                                 <span class="icon">
@@ -67,7 +67,7 @@
                         <li class="list-inline-item dropdown">
                             <a class="text-black nav-link" href="#" id="user-options" data-bs-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false">
-                                <div class="text-center">
+                                <div class="text-center account-icon">
                                     <div><i class="fas fa-circle-user fa-lg"></i></div>
                                     <p class="my-0">{% if request.user.is_authenticated %}{{ request.user.username }}{% else %}My Account{% endif %}</p>
                                 </div>
@@ -85,9 +85,10 @@
                     </ul>
                 </div>
             </div>
+            <!-- Mobile Top Navigation -->
             <div class="site-header-content mobile-topnav d-flex d-lg-none align-items-center justify-content-between">
                 <a href="{% url 'home' %}" class="navbar-brand main-logo-link mobile-brand">
-                    <span class="h5 text-black mb-0"><strong>My Cook Book</strong></span>
+                    <span class="h3 text-black mb-0 p-2"><strong>My Cook Book</strong></span>
                 </a>
                 <nav aria-label="Mobile navigation">
                     <ul class="list-inline list-unstyled d-flex align-items-center gap-2 mb-0 mobile-topnav-list">

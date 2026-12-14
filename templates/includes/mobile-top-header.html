@@ -6,11 +6,11 @@
             <p class="my-0">Search</p>
         </div>
     </a>
-    <div class="dropdown-menu border-0 w-100 p-3 rounded-5 my-0" aria-labelledby="mobile-search">
+    <div class="dropdown-menu border-0 w-100 p-1 rounded-5 my-0" aria-labelledby="mobile-search">
         <form class="form" method="GET" action="{% url 'recipes' %}">
             <div class="input-group w-100">
                 <input class="form-control border border-black rounded-5" type="text" name="q"
-                    placeholder="Search our site" aria-label="Search recipes">
+                    placeholder="search..." aria-label="Search recipes">
                 <div class="input-group-append">
                     <button class="form-control form-control btn btn-black border border-black rounded-5" type="submit"
                         aria-label="Search recipes">
@@ -26,7 +26,7 @@
 <li class="list-inline-item dropdown">
     <a class="text-black nav-link d-block d-lg-none" href="#" id="mobile-user-options" data-bs-toggle="dropdown"
         aria-haspopup="true" aria-expanded="false">
-        <div class="text-center">
+        <div class="text-center account-icon">
             <div><i class="fas fa-circle-user fa-lg"></i></div>
             <p class="my-0">{% if request.user.is_authenticated %}{{ request.user.username }}{% else %}My Account{% endif %}</p>
         </div>

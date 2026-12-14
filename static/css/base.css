@@ -68,6 +68,11 @@ header.container-fluid.fixed-top {
     padding-right: 0;
 }
 
+.account-icon p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
 /* -------------------- MESSAGE STYLES -------------------- */
 .message-container {
     position: fixed;
