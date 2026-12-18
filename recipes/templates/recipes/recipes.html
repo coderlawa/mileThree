@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load cloudinary %}
 
 {% block content %}
 <div class="container-fluid">
@@ -15,9 +16,12 @@
         <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3 mb-4{% if not recipe.status and recipe.author != user %} d-none{% endif %}">
             <div class="card h-100{% if not recipe.status and recipe.author == user %} card-highlight{% endif %}">
                 {% if recipe.image %}
-                <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}" aria-label="{{ recipe.title }}">
+                {% cloudinary_url recipe.image secure=True fetch_format="auto" quality="auto" width=640 crop="limit" as optimized_image %}
+                <img src="{{ optimized_image }}" class="card-img-top" alt="{{ recipe.title }}"
+                    {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
                 {% else %}
-                <img src="{% static 'images/noimage.png' %}" class="card-img-top" alt="{{ recipe.title }}" aria-label="{{ recipe.title }}">
+                <img src="{% static 'images/noimage.png' %}" class="card-img-top" alt="{{ recipe.title }}"
+                    loading="lazy">
                 {% endif %}
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title"><strong>{{ recipe.title }}</strong> <br>

@@ -73,6 +73,11 @@ header.container-fluid.fixed-top {
     margin-bottom: 0;
 }
 
+.site-icon {
+    display: inline-block;
+    vertical-align: middle;
+}
+
 /* --------------------- MOBILE HEADER STYLES --------------------- */
 .mobile-topnav {
     gap: 0.5rem;

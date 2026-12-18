@@ -1,12 +1,14 @@
 {% load crispy_forms_field %}
+{% load cloudinary %}
 
 {% for widget in field.subwidgets %}
 {% if widget.data.is_initial %}
+{% cloudinary_url field.value secure=True as current_image_url %}
 <div class="input-group mb-2">
     <span class="input-group-text current-image-label">{{ widget.data.initial_text }}</span>
     <div class="form-control d-flex current-image-details">
         <span class="text-break flex-grow-1 current-image-url">
-            <a href="{{ field.value.url }}" title="{{ field.value.url }}">{{ field.value.url }}</a>
+            <a href="{{ current_image_url }}" title="{{ current_image_url }}">{{ current_image_url }}</a>
         </span>
         {% if not widget.data.required %}
         <span class="align-self-center ml-2 current-image-clear">

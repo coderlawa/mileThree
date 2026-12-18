@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load cloudinary %}
 
 {% block content %}
 <div class="container-fluid">
@@ -26,9 +27,12 @@
                                 <div class="row g-0">
                                     <div class="col-4">
                                         {% if recipe.image %}
-                                        <img src="{{ recipe.image.url }}" class="img-fluid profile-recipe-image rounded-start" alt="{{ recipe.title }}">
+                                        {% cloudinary_url recipe.image secure=True fetch_format="auto" quality="auto" width=640 crop="limit" as optimized_image %}
+                                        <img src="{{ optimized_image }}" class="img-fluid profile-recipe-image rounded-start"
+                                            alt="{{ recipe.title }}" loading="lazy">
                                         {% else %}
-                                        <img src="{% static 'images/noimage.png' %}" class="img-fluid profile-recipe-image rounded-start" alt="{{ recipe.title }}">
+                                        <img src="{% static 'images/noimage.png' %}" class="img-fluid profile-recipe-image rounded-start"
+                                            alt="{{ recipe.title }}" loading="lazy">
                                         {% endif %}
                                     </div>
                                     <div class="col-8">

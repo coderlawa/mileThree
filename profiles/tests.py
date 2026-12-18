@@ -181,6 +181,12 @@ class ProfileSettingsTests(TestCase):
 
 
 class AllauthTemplateTests(TestCase):
+    def test_shared_header_search_button_has_accessible_name_without_icon_kit(self):
+        response = self.client.get(reverse('home'))
+
+        self.assertContains(response, 'aria-label="Search recipes"')
+        self.assertNotContains(response, 'kit.fontawesome.com')
+
     def test_login_and_signup_use_the_site_layout(self):
         for route_name in ('account_login', 'account_signup'):
             with self.subTest(route_name=route_name):

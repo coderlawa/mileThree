@@ -1,11 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load cloudinary %}
 {% load crispy_forms_tags %}
 
 {% block content %}
 <div class="container-fluid">
+    {% if recipe.image %}
+    {% cloudinary_url recipe.image secure=True fetch_format="auto" quality="auto" width=1200 crop="limit" as hero_image_url %}
+    {% endif %}
     <div id="edit-recipe-hero" class="row text-center"
-        {% if recipe.image %}style="background-image: url('{{ recipe.image.url }}');"{% endif %}>
+        {% if hero_image_url %}style="background-image: url('{{ hero_image_url }}');"{% endif %}>
         <h2 class="my-auto">Edit <strong>{{ recipe.title }}</strong></h2>
     </div>
     <div class="row mt-5">

@@ -336,11 +336,11 @@ Run the automated tests with:
 python manage.py test
 ```
 
-The latest local run discovered 18 tests: 15 passed and 3 recipe-visibility tests failed. All three still post to the outdated `/recipe_detail/test-recipe/` path instead of the current `/recipe/test-recipe/` route, so the status changes do not occur and the expected redirect receives a 404. The Django system check completes with three Django Allauth deprecation warnings.
+The latest local run discovered 24 tests, and all 24 passed. The recipe-visibility tests resolve the detail URL by its Django route name so they stay aligned with the configured URL pattern. The Django system check passes without warnings.
 
 ## Deployment notes
 
-The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. On Heroku, Django expects a persistent PostgreSQL database in `DATABASE_URL`; local development continues to use SQLite when that variable is absent. The Heroku release phase applies committed migrations before the new web release starts.
+The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise serves compressed, fingerprinted static files with long-lived cache headers in production. On Heroku, Django expects a persistent PostgreSQL database in `DATABASE_URL`; local development continues to use SQLite when that variable is absent. The Heroku release phase applies committed migrations before the new web release starts.
 
 Before deploying, attach a Heroku Postgres database so Heroku supplies `DATABASE_URL`. Set a strong `SECRET_KEY` in Heroku Config Vars, and do not set `DEBUG=true` or the local-only `DEVELOPMENT` variable there. Configure `CLOUDINARY_URL` for uploaded recipe images.
 
