@@ -41,11 +41,8 @@ The site lets visitors discover recipes and gives registered users a place to pu
     * [Local Development](#local-development)
         * [Requirements](#requirements)
 
-* [Testing]
-    * [W3 Validators]
-    * [Solved Bugs]
-    * [Known Bugs]
-    * [Lighthouse]
+* [Testing](#testing)
+    * [Test Results](#test-results)
 
 * [Credits](#credits)
 
@@ -312,7 +309,9 @@ python manage.py test
 
 The latest local run discovered 26 tests, and all 26 passed. The recipe-visibility tests resolve the detail URL by its Django route name so they stay aligned with the configured URL pattern. Accessibility regression tests cover the homepage and recipe-list heading hierarchy. The Django system check passes without warnings.
 
-### Test Result
+### Test Results
+
+![HTML Result](media/nuHTML.png)
 
 ![CSS Result](media/w3css.png)
 
