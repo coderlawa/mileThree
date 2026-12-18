@@ -12,6 +12,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
+
 if os.path.isfile('env.py'):
     import env
 
@@ -26,7 +29,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+debug_setting = os.environ.get('DEBUG')
+if debug_setting is None:
+    DEBUG = 'DEVELOPMENT' in os.environ and 'DYNO' not in os.environ
+else:
+    DEBUG = debug_setting.lower() in {'true', '1', 'yes', 'on'}
 
 ALLOWED_HOSTS = [
     'localhost',
@@ -119,12 +126,26 @@ WSGI_APPLICATION = 'cook_book.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if DATABASE_URL:
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+        ),
     }
-}
+elif 'DYNO' in os.environ:
+    raise ImproperlyConfigured(
+        'DATABASE_URL must be set on Heroku. Configure a persistent PostgreSQL database.'
+    )
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 CSRF_TRUSTED_ORIGINS = [
     'https://*.herokuapp.com'

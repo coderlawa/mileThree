@@ -342,18 +342,14 @@ Run the automated tests with:
 python manage.py test
 ```
 
-The latest local run discovered 16 tests: 13 passed and 3 recipe-visibility tests failed. All three still post to the outdated `/recipe_detail/test-recipe/` path instead of the current `/recipe/test-recipe/` route, so the status changes do not occur and the expected redirect receives a 404. The Django system check completes with three Django Allauth deprecation warnings.
+The latest local run discovered 18 tests: 15 passed and 3 recipe-visibility tests failed. All three still post to the outdated `/recipe_detail/test-recipe/` path instead of the current `/recipe/test-recipe/` route, so the status changes do not occur and the expected redirect receives a 404. The Django system check completes with three Django Allauth deprecation warnings.
 
 ## Deployment notes
 
-The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. The project is **not production-ready with its current settings**. Before deploying:
+The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. On Heroku, Django now expects a persistent PostgreSQL database in `DATABASE_URL`; local development continues to use SQLite when that variable is absent. The Heroku release phase applies committed migrations before the new web release starts.
 
-1. Set `DEBUG` to `False` in production and configure a strong `SECRET_KEY` through the platform's environment variables.
-2. Replace the current SQLite configuration with a persistent PostgreSQL database and add/configure the required database driver and environment-based database settings. Heroku's local filesystem and SQLite database are not durable.
-3. Configure `CLOUDINARY_URL` for uploaded recipe images.
-4. Configure a real Django email backend and SMTP credentials so account verification emails can be delivered. Do not use the local console backend in production.
-5. Add a `.python-version` file with a Python release supported by the deployment platform; this repository does not currently pin a runtime.
-6. Run `python manage.py collectstatic` and apply migrations during deployment.
-7. Review production `ALLOWED_HOSTS`, CSRF trusted origins, static-file serving, and the Django deployment checklist.
+Before deploying, attach a Heroku Postgres database so Heroku supplies `DATABASE_URL`. Set a strong `SECRET_KEY` in Heroku Config Vars, and do not set `DEBUG=true` or the local-only `DEVELOPMENT` variable there. Configure `CLOUDINARY_URL` for uploaded recipe images and a real Django email backend with SMTP credentials for account verification. Do not use the local console email backend in production.
+
+The release phase runs `python manage.py migrate --noinput`; make sure required migration files are committed. Collect static files during the build and review production `ALLOWED_HOSTS`, CSRF trusted origins, and the Django deployment checklist. Heroku's local filesystem is temporary, so do not use SQLite or local media storage for persistent production data.
 
 Never commit secrets or production credentials to the repository.
