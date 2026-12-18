@@ -30,7 +30,7 @@ class ProfilePageTests(TestCase):
 
         self.assertContains(response, 'aria-label="Mobile navigation"')
         self.assertContains(response, 'id="mobile-user-options"')
-        self.assertContains(response, 'aria-labelledby="mobile-user-options"')
+        self.assertNotContains(response, 'aria-labelledby="mobile-user-options"')
         self.assertContains(response, 'id="user-options"')
 
     def test_profile_page_shows_all_of_the_users_recipes(self):

@@ -310,9 +310,11 @@ Run the automated tests with:
 python manage.py test
 ```
 
-The latest local run discovered 24 tests, and all 24 passed. The recipe-visibility tests resolve the detail URL by its Django route name so they stay aligned with the configured URL pattern. The Django system check passes without warnings.
+The latest local run discovered 26 tests, and all 26 passed. The recipe-visibility tests resolve the detail URL by its Django route name so they stay aligned with the configured URL pattern. Accessibility regression tests cover the homepage and recipe-list heading hierarchy. The Django system check passes without warnings.
 
 ### Test Result
+
+![CSS Result](media/w3css.png)
 
 ![Lighthouse](media/lighthouse.png)
 

@@ -145,6 +145,12 @@ class RecipeAuthorBrowseTests(TestCase):
 
         self.assertEqual(list(response.context['recipes']), [self.public_recipe])
 
+    def test_recipe_list_uses_a_page_heading_and_sequential_recipe_headings(self):
+        response = self.client.get(reverse('recipes'))
+
+        self.assertContains(response, '<h1 class="h3 text-black">')
+        self.assertContains(response, '<h2 class="h5 card-title">')
+
     def test_recipe_images_use_secure_optimized_cloudinary_urls(self):
         self.public_recipe.image = 'lighthouse-test-image.jpg'
         self.public_recipe.save(update_fields=['image'])
