@@ -111,11 +111,10 @@ SITE_ID = 1
 CRISPY_TEMPLATE_PACK = 'bootstrap5'  # Add this line to specify the crispy forms template pack
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # Add this line to specify the allowed template packs for crispy forms
 
-ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
-ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_LOGIN_METHODS = {'username', 'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'email2*', 'username*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'mandatory'  # 'mandatory' for production
 ACCOUNT_CHANGE_EMAIL = True
-ACCOUNT_SIGNUP_EMAIL_ENTER_TWICE = True
 ACCOUNT_USERNAME_MIN_LENGTH = 4
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/'  # Redirect to home page after login

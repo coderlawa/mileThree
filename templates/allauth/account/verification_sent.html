@@ -1,14 +1,23 @@
-{% extends "account/base_entrance.html" %}
+{% extends "base.html" %}
 {% load i18n %}
-{% load allauth %}
-{% block head_title %}
-    {% trans "Verify Your Email Address" %}
-{% endblock head_title %}
+
+{% block extra_title %}| Verify your email{% endblock %}
+
 {% block content %}
-    {% element h1 %}
-        {% trans "Verify Your Email Address" %}
-    {% endelement %}
-    {% element p %}
-        {% blocktrans %}We have sent an email to you for verification. Follow the link provided to finalize the signup process. If you do not see the verification email in your main inbox, check your spam folder. Please contact us if you do not receive the verification email within a few minutes.{% endblocktrans %}
-    {% endelement %}
+<div class="container auth-page py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+            <section class="auth-card shadow-sm" aria-labelledby="verification-heading">
+                <div class="card-body">
+                    <h1 id="verification-heading" class="h2 text-black text-center mb-4">
+                        {% trans "Verify Your Email Address" %}
+                    </h1>
+                    <p class="mb-0" role="status">
+                        {% blocktrans %}We have sent an email to you for verification. Follow the link provided to finalize the signup process. If you do not see the verification email in your main inbox, check your spam folder. Please contact us if you do not receive the verification email within a few minutes.{% endblocktrans %}
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
 {% endblock content %}

@@ -191,6 +191,15 @@ class AllauthTemplateTests(TestCase):
                 self.assertContains(response, 'My Cook Book')
                 self.assertNotContains(response, 'Menu:')
 
+    def test_verification_sent_page_uses_the_site_layout(self):
+        response = self.client.get(reverse('account_email_verification_sent'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'auth-card')
+        self.assertContains(response, 'Verify Your Email Address')
+        self.assertContains(response, 'Follow the link provided')
+        self.assertNotContains(response, 'Menu:')
+
     @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
     def test_signup_sends_mandatory_email_verification(self):
         response = self.client.post(
