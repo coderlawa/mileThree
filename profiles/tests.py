@@ -4,7 +4,7 @@ from django.test import TestCase
 from django.test import override_settings
 from django.urls import reverse
 
-from allauth.account.models import EmailAddress
+from allauth.account.models import EmailAddress, EmailConfirmationHMAC
 from recipes.models import Recipe
 
 
@@ -198,6 +198,31 @@ class AllauthTemplateTests(TestCase):
         self.assertContains(response, 'auth-card')
         self.assertContains(response, 'Verify Your Email Address')
         self.assertContains(response, 'Follow the link provided')
+        self.assertNotContains(response, 'Menu:')
+
+    def test_email_confirmation_page_uses_the_site_layout(self):
+        user = get_user_model().objects.create_user(
+            username='email-confirm-user',
+            email='email-confirm@example.com',
+            password='password',
+        )
+        email_address = EmailAddress.objects.create(
+            user=user,
+            email=user.email,
+            primary=True,
+        )
+        key = EmailConfirmationHMAC(email_address).key
+
+        response = self.client.get(
+            reverse('account_confirm_email', args=[key])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'auth-card')
+        self.assertContains(response, 'Confirm Email Address')
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, 'email-confirm@example.com')
+        self.assertContains(response, 'Confirm')
         self.assertNotContains(response, 'Menu:')
 
     @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
