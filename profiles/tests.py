@@ -191,6 +191,27 @@ class AllauthTemplateTests(TestCase):
                 self.assertContains(response, 'My Cook Book')
                 self.assertNotContains(response, 'Menu:')
 
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+    def test_signup_sends_mandatory_email_verification(self):
+        response = self.client.post(
+            reverse('account_signup'),
+            {
+                'username': 'new-signup-user',
+                'email': 'new-signup@example.com',
+                'email2': 'new-signup@example.com',
+                'password1': 'Safe-Test-Password-928!',
+                'password2': 'Safe-Test-Password-928!',
+            },
+        )
+
+        user = get_user_model().objects.get(username='new-signup-user')
+        email_address = EmailAddress.objects.get(user=user)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(email_address.verified)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('new-signup@example.com', mail.outbox[0].to)
+
     def test_logout_uses_the_site_layout_and_post_form(self):
         user = get_user_model().objects.create_user(
             username='logout-user',

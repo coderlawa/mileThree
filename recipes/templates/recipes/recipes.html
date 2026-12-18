@@ -21,7 +21,7 @@
                 {% endif %}
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title"><strong>{{ recipe.title }}</strong> <br>
-                        <span id="recipe-author"> by {{ recipe.author }}</span> aria-label="Recipe author: {{ recipe.author }}"></span>
+                        <span id="recipe-author"> by {{ recipe.author }}</span>
                     </h5>
                     <p class="card-text mt-1">{{ recipe.description|striptags|truncatewords:6 | safe }}</p>
                     <a href="{% url 'recipe_detail' recipe.slug %}" class="btn btn-black mt-auto align-self-start">View Recipe</a>

@@ -313,13 +313,7 @@ os.environ["CLOUDINARY_URL"] = "cloudinary://<api-key>:<api-secret>@<cloud-name>
 
 Set `CLOUDINARY_URL` to the credentials for your Cloudinary account. You can instead provide these values as environment variables before starting Django.
 
-Account signup requires email verification. Before testing signup locally, configure Django's `EMAIL_BACKEND` in `cook_book/settings.py`; for example, the console backend prints verification emails in the terminal:
-
-```python
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-```
-
-The current settings contain a `MAILERS` mapping, but Django expects `EMAIL_BACKEND` for email delivery.
+Account signup requires email verification. Locally, verification emails are printed in the `runserver` terminal. On Heroku, the app uses SMTP; configure your email provider's settings in Heroku Config Vars as described in [Deployment notes](#deployment-notes).
 
 ### Initialize and run
 
@@ -346,9 +340,33 @@ The latest local run discovered 18 tests: 15 passed and 3 recipe-visibility test
 
 ## Deployment notes
 
-The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. On Heroku, Django now expects a persistent PostgreSQL database in `DATABASE_URL`; local development continues to use SQLite when that variable is absent. The Heroku release phase applies committed migrations before the new web release starts.
+The repository includes a Heroku `Procfile` using Gunicorn, and WhiteNoise is configured for static files. On Heroku, Django expects a persistent PostgreSQL database in `DATABASE_URL`; local development continues to use SQLite when that variable is absent. The Heroku release phase applies committed migrations before the new web release starts.
 
-Before deploying, attach a Heroku Postgres database so Heroku supplies `DATABASE_URL`. Set a strong `SECRET_KEY` in Heroku Config Vars, and do not set `DEBUG=true` or the local-only `DEVELOPMENT` variable there. Configure `CLOUDINARY_URL` for uploaded recipe images and a real Django email backend with SMTP credentials for account verification. Do not use the local console email backend in production.
+Before deploying, attach a Heroku Postgres database so Heroku supplies `DATABASE_URL`. Set a strong `SECRET_KEY` in Heroku Config Vars, and do not set `DEBUG=true` or the local-only `DEVELOPMENT` variable there. Configure `CLOUDINARY_URL` for uploaded recipe images.
+
+For signup verification email, configure these Heroku Config Vars using the values supplied by your SMTP email provider:
+
+- `EMAIL_HOST` — SMTP server address
+- `EMAIL_PORT` — usually `587` for TLS
+- `EMAIL_USE_TLS` — `True` for port 587
+- `EMAIL_USE_SSL` — `False` for port 587 (use SSL instead of TLS if your provider requires port 465)
+- `EMAIL_HOST_USER` — SMTP username
+- `EMAIL_HOST_PASSWORD` — SMTP password or provider API key; keep it secret
+- `DEFAULT_FROM_EMAIL` — a sender address verified with your provider, such as `My Cook Book <you@example.com>`
+
+The app selects Django's SMTP backend on Heroku and the console backend locally. Do not set `EMAIL_BACKEND` on Heroku to the console backend.
+
+After deploying and running migrations, update the Django Site record (ID 1) so verification links use your real domain. In the Heroku terminal run `heroku run python manage.py shell --app YOUR_APP_NAME`, then:
+
+```python
+from django.contrib.sites.models import Site
+site = Site.objects.get(pk=1)
+site.domain = "YOUR_APP_NAME.herokuapp.com"
+site.name = "My Cook Book"
+site.save()
+```
+
+Replace `YOUR_APP_NAME` with the Heroku app name (without `https://`).
 
 The release phase runs `python manage.py migrate --noinput`; make sure required migration files are committed. Collect static files during the build and review production `ALLOWED_HOSTS`, CSRF trusted origins, and the Django deployment checklist. Heroku's local filesystem is temporary, so do not use SQLite or local media storage for persistent production data.
 
