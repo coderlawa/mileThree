@@ -30,7 +30,7 @@ The site lets visitors discover recipes and gives registered users a place to pu
         * [Profile Settings Page](#profile-settings-page)
         * [Add / Edit Recipe Page](#add--edit-recipe-page)
     * [Page Features & Goals Solved](#page-features--goals)
-    * [Accessibility]
+    * [Accessibility](#accessibility)
 
 * [Technology Used](#technology-used)
     * [Coding Languages](#coding-languages)
@@ -38,8 +38,8 @@ The site lets visitors discover recipes and gives registered users a place to pu
 
 * [Deployment & Local Development](#deployment--local-development)
     * [Deployment](#deployment)
-    * [Local Development]
-        * [How to Clone]
+    * [Local Development](#local-development)
+        * [Requirements](#requirements)
 
 * [Testing]
     * [W3 Validators]
@@ -184,7 +184,11 @@ The features in these pages handle all the [Site's Stakeholders Goals](#user-sto
 
 ### Accessibility
 
+I have adopted the best practices available for making websites usable to individuals who depend on screen-readers by making this project as accessible as possible by;
 
+* Used semantic HTML.
+* Used descriptive "alt" attributes on images.
+* Ensured sufficient color contrast throughout the site.
 
 ## Technology Used
 
@@ -236,54 +240,13 @@ Heroku is the primary platform used to deploy this project as a live website. Th
 
 ### Local Development
 
-
-
-
-
-
-## Credits
-
-* The inspiration for this project came from watching my beautiful wife prepare meals for our home beside my workstation and I thought to myself - wouldn't it be nice if made something where it can be recorded and shared with the world.
-
-* Some of the technical solutions were developed alongside my Digital Assistant - Copilot. What an incredible time for me (someone coming from a Law & Human Resources background) to become a Web App Dev.
-
-## Conclusion
-
-This is my most technical project, thus far and I cannot wait to begin building site came from [LAND3](https://www.land3.net) - the reason I ventured into Web Dev. I hope you find this website fun to navigate and interact with and if you wish to contact me, email - <b> tom.ogun@icloud.com </b>
-
-## Acknowledgement
-
-I want to thank Manuel Romero (my tutor) for all his patience and understanding
-
-
-## Contents
-
-- [Technology](#technology)
-- [Run locally](#run-locally)
-- [Tests and current status](#tests-and-current-status)
-- [Deployment notes](#deployment-notes)
-
-
-## Technology
-
-- Python and Django
-- Django Allauth for account registration and authentication
-- Django Crispy Forms with Bootstrap 5
-- Cloudinary for recipe image storage
-- Bootstrap, HTML, and CSS
-- SQLite for the current local database configuration
-- Gunicorn and WhiteNoise, included for serving the Django app and static files
-
-
-## Run locally
-
 ### Requirements
 
 - Python 3.12 or another Python version supported by the pinned Django release
 - pip
 - A Cloudinary account if you want to upload recipe images
 
-### Install
+#### Install
 
 ```bash
 git clone https://github.com/coderlawa/mileThree.git
@@ -300,7 +263,7 @@ On Windows PowerShell, activate the virtual environment with:
 .venv\Scripts\Activate.ps1
 ```
 
-### Configure environment
+#### Configure environment
 
 The project reads `SECRET_KEY` from the environment and imports a root-level `env.py` when one exists. The `env.py` file is git-ignored; keep credentials out of version control. For local development, create it with your own values:
 
@@ -315,7 +278,7 @@ Set `CLOUDINARY_URL` to the credentials for your Cloudinary account. You can ins
 
 Account signup requires email verification. Locally, verification emails are printed in the `runserver` terminal. On Heroku, the app uses SMTP; configure your email provider's settings in Heroku Config Vars as described in [Deployment notes](#deployment-notes).
 
-### Initialize and run
+#### Initialize and run
 
 ```bash
 python manage.py migrate
@@ -328,7 +291,18 @@ To create an administrator account for `/admin/`, run:
 python manage.py createsuperuser
 ```
 
-## Tests and current status
+- - -
+
+## Testing
+
+There are 2 types of tests that can be done for web development;
+1. Manual Testing / Behaviour-Driven Development
+    This development framework has been employed for the creation of our website because it helps to map out a User's journey. It follows the flow of "As A ...", "I want ...", "So that ...". This testing mindset is essential for putting the developer in the shoes of the final end-user. It does not require any special software to run tests.
+
+2. Automatic Testing / Test-Driven Development
+    This testing framework flows thus; Given -> When -> Then. It is widely employed as the best mindset for planning out the flow of backend logic. These tests should be written before the software is developed as it guides the development process. It requires software to run the tests.
+
+#### Tests and current status
 
 Run the automated tests with:
 
@@ -337,6 +311,12 @@ python manage.py test
 ```
 
 The latest local run discovered 24 tests, and all 24 passed. The recipe-visibility tests resolve the detail URL by its Django route name so they stay aligned with the configured URL pattern. The Django system check passes without warnings.
+
+### Test Result
+
+![Lighthouse](media/lighthouse.png)
+
+![Wave Webaim](media/wave.png)
 
 ## Deployment notes
 
@@ -371,3 +351,20 @@ Replace `YOUR_APP_NAME` with the Heroku app name (without `https://`).
 The release phase runs `python manage.py migrate --noinput`; make sure required migration files are committed. Collect static files during the build and review production `ALLOWED_HOSTS`, CSRF trusted origins, and the Django deployment checklist. Heroku's local filesystem is temporary, so do not use SQLite or local media storage for persistent production data.
 
 Never commit secrets or production credentials to the repository.
+
+## Credits
+
+* The inspiration for this project came from watching my beautiful wife prepare meals for our home beside my workstation and I thought to myself - wouldn't it be nice if made something where it can be recorded and shared with the world.
+
+* Some of the technical solutions were developed alongside my Digital Assistant - Copilot. What an incredible time for me (someone coming from a Law & Human Resources background) to become a Web App Dev.
+
+## Conclusion
+
+This is my most technical project, thus far and I cannot wait to begin building site came from [LAND3](https://www.land3.net) - the reason I ventured into Web Dev. I hope you find this website fun to navigate and interact with and if you wish to contact me, email - <b> tom.ogun@icloud.com </b>
+
+## Acknowledgement
+
+I want to thank Manuel Romero (my tutor) for all his patience and understanding
+
+
+

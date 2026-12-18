@@ -166,7 +166,7 @@ header.container-fluid.fixed-top {
 #add-recipe-hero {
     background-position: center;
     background-repeat: no-repeat;
-    background-size: fill;
+    background-size: cover;
     min-height: 45vh;
     color: #fff;
 }
