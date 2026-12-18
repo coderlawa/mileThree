@@ -73,6 +73,33 @@ header.container-fluid.fixed-top {
     margin-bottom: 0;
 }
 
+/* --------------------- MOBILE HEADER STYLES --------------------- */
+.mobile-topnav {
+    gap: 0.5rem;
+}
+
+.mobile-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mobile-brand-text {
+    display: block;
+    font-size: clamp(1.2rem, 5vw, 1.65rem);
+    white-space: nowrap;
+}
+
+.mobile-topnav nav {
+    flex: 0 0 auto;
+}
+
+.mobile-topnav .account-icon p {
+    max-width: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* -------------------- MESSAGE STYLES -------------------- */
 .message-container {
     position: fixed;
